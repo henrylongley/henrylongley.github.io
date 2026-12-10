@@ -14,21 +14,35 @@
         <a href="../about/index.html">Greatest Seasons</a>
     </nav>
 
-    
+
     <section class="big-three">
     <h2>Pick Your Big Three</h2>
     <p>Choose your three favorite Eagles players of all time, regardless of position or era.</p>
     <p id="player-count">0 of 3 players selected</p>
+    <p id="selected-players"></p>
+    <button onclick="resetPlayers()">Reset Big Three</button>
     </section>
 
     <section class="player">
     <h2>Brian Dawkins</h2>
+
+    <img src="../images/dawkins.jpg" alt="Brian Dawkins">
+
+    <p class="image-credit">
+    Photo by Old man gnar via
+    <a href="https://commons.wikimedia.org/wiki/File:Bdawk.jpg">Wikimedia Commons</a>,
+    licensed under
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    </p>
+
     <p>Position: Safety</p>
     <p>Eagles career: 1996–2008</p>
     <p>Career interceptions: 37</p>
     <p>Pro Bowl selections: 9</p>
-    <button> Add to Big Three </button>
+    <button onclick="addPlayer('Brian Dawkins')">Add to Big Three</button>
     </section>
 
+
+    <script src="big-three.js"></script>
 </body>
 </html>

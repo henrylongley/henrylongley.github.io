@@ -43,3 +43,20 @@ section {
     background-color: #003B42;
     border-radius: 10px;
 }
+
+.player {
+    border: 2px solid #A5ACAF;
+}
+
+.player button {
+    background-color: black;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.player img {
+    width: 200px;
+    border-radius: 8px;
+}
