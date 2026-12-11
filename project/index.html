@@ -15,15 +15,27 @@
     </nav>
 
 
-    <section class="big-three">
-    <h2>Pick Your Big Three</h2>
+<section class="big-three">
+        <h2>Pick Your Big Three</h2>
     <p>Choose your three favorite Eagles players of all time, regardless of position or era.</p>
     <p id="player-count">0 of 3 players selected</p>
     <p id="selected-players"></p>
-    <button onclick="resetPlayers()">Reset Big Three</button>
-    </section>
+        <button onclick="resetPlayers()">Reset Big Three</button>
 
-    <section class="player">
+        <p>Search for a player:</p>
+    <input type="text" id="player-search" oninput="searchPlayers()">
+
+    <p>Filter by:</p>
+<select id="position-filter" onchange="searchPlayers()">
+    <option value="all">All Players</option>
+    <option value="offense">Offense</option>
+    <option value="defense">Defense</option>
+</select>
+
+        <p id="search-feedback"></p>
+</section>
+    <div class="player-container">
+    <section class="player" data-side="defense">
     <h2>Brian Dawkins</h2>
 
     <img src="../images/dawkins.jpg" alt="Brian Dawkins">
@@ -39,9 +51,140 @@
     <p>Eagles career: 1996–2008</p>
     <p>Career interceptions: 37</p>
     <p>Pro Bowl selections: 9</p>
-    <button onclick="addPlayer('Brian Dawkins')">Add to Big Three</button>
+    <button onclick="addPlayer('Brian Dawkins', 'Safety')">Add to Big Three</button>
+    <button onclick="removePlayer('Brian Dawkins')">Remove</button>
     </section>
 
+
+
+<section class="player" data-side="offense">
+    <h2>Jason Kelce</h2>
+    <img src="../images/kelce.jpg" alt="Jason Kelce">
+
+<p class="image-credit">
+    Photo by Jeffrey Beall via
+    <a href="https://commons.wikimedia.org/wiki/File:Jason_Kelce.JPG">Wikimedia Commons</a>,
+    licensed under
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+</p>
+    <p>Position: Center</p>
+    <p>Eagles career: 2011–2023</p>
+    <p>Pro Bowl selections: 7</p>
+    <p>First-team All-Pro selections: 6</p>
+    <button onclick="addPlayer('Jason Kelce', 'Center')">Add to Big Three</button>
+    <button onclick="removePlayer('Jason Kelce')">Remove</button>
+</section>
+
+<section class="player" data-side="defense">
+    <h2>Reggie White</h2>
+    <img src="../images/white.jpg" alt="Reggie White">
+
+<p class="image-credit">
+    Photo by Barbara Kinney via
+    <a href="https://commons.wikimedia.org/wiki/File:Reggie_White_at_the_White_House.jpg">Wikimedia Commons</a>.
+    Public domain.
+</p>
+    <p>Position: Defensive End</p>
+    <p>Eagles career: 1985–1992</p>
+    <p>Sacks with Philadelphia: 124</p>
+    <p>Pro Football Hall of Fame member</p>
+    <button onclick="addPlayer('Reggie White', 'Defensive End')">Add to Big Three</button>
+    <button onclick="removePlayer('Reggie White')">Remove</button>
+</section>
+
+<section class="player" data-side="offense">
+    <h2>Donovan McNabb</h2>
+    <img src="../images/mcnabb.jpg" alt="Donovan McNabb">
+
+<p class="image-credit">
+    Photo by Jennifer Snyder via
+    <a href="https://commons.wikimedia.org/wiki/File:Donovan_McNabb_at_Eagles_2009_training_camp.jpg">Wikimedia Commons</a>,
+    licensed under
+    <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
+</p>
+    <p>Position: Quarterback</p>
+    <p>Eagles career: 1999–2009</p>
+    <p>Passing yards with Philadelphia: 32,873</p>
+    <p>Passing touchdowns with Philadelphia: 216</p>
+    <button onclick="addPlayer('Donovan McNabb', 'Quarterback')">Add to Big Three</button>
+    <button onclick="removePlayer('Donovan McNabb')">Remove</button>
+</section>
+
+<section class="player" data-side="offense">
+    <h2>LeSean McCoy</h2>
+    <img src="../images/mccoy.jpg" alt="LeSean McCoy">
+
+<p class="image-credit">
+    Photo by Jennifer Snyder via
+    <a href="https://commons.wikimedia.org/wiki/File:McCoy_2009.jpg">Wikimedia Commons</a>,
+    licensed under
+    <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
+</p>
+    <p>Position: Running Back</p>
+    <p>Eagles career: 2009–2014</p>
+    <p>Rushing yards with Philadelphia: 6,792</p>
+    <p>Rushing touchdowns with Philadelphia: 44</p>
+    <button onclick="addPlayer('LeSean McCoy', 'Running Back')">Add to Big Three</button>
+    <button onclick="removePlayer('LeSean McCoy')">Remove</button>
+</section>
+
+<section class="player" data-side="offense">
+    <h2>Jalen Hurts</h2>
+    <img src="../images/hurts.jpg" alt="Jalen Hurts">
+
+<p class="image-credit">
+    Photo by All-Pro Reels via
+    <a href="https://commons.wikimedia.org/wiki/File:Jalen_Hurts_2022_Eagles_(cropped).jpg">Wikimedia Commons</a>,
+    licensed under
+    <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
+    Cropped version from Wikimedia Commons.
+</p>
+    <p>Position: Quarterback</p>
+    <p>Joined the Eagles in 2020</p>
+    <p>2023 passing yards: 3,858</p>
+    <p>Super Bowl LIX MVP</p>
+    <button onclick="addPlayer('Jalen Hurts', 'Quarterback')">Add to Big Three</button>
+    <button onclick="removePlayer('Jalen Hurts')">Remove</button>
+</section>
+
+<section class="player" data-side="defense">
+    <h2>Fletcher Cox</h2>
+    <img src="../images/cox.jpg" alt="Fletcher Cox">
+
+<p class="image-credit">
+    Photo by Keith Allison via
+    <a href="https://commons.wikimedia.org/wiki/File:Fletcher_Cox_(37014808491)_(cropped).jpg">Wikimedia Commons</a>,
+    licensed under
+    <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
+    Cropped version from Wikimedia Commons.
+</p>
+    <p>Position: Defensive Tackle</p>
+    <p>Eagles career: 2012–2023</p>
+    <p>Career sacks: 70</p>
+    <p>Pro Bowl selections: 6</p>
+    <button onclick="addPlayer('Fletcher Cox', 'Defensive Tackle')">Add to Big Three</button>
+    <button onclick="removePlayer('Fletcher Cox')">Remove</button>
+</section>
+
+<section class="player" data-side="defense">
+    <h2>Brandon Graham</h2>
+    <img src="../images/graham.jpg" alt="Brandon Graham">
+
+<p class="image-credit">
+    Photo by Keith Allison via
+    <a href="https://commons.wikimedia.org/wiki/File:Brandon_Graham.jpg">Wikimedia Commons</a>,
+    licensed under
+    <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
+</p>
+    <p>Position: Defensive End</p>
+    <p>Joined the Eagles in 2010</p>
+    <p>Pro Bowl selection: 2020</p>
+    <p>Two-time Super Bowl champion</p>
+    <button onclick="addPlayer('Brandon Graham', 'Defensive End')">Add to Big Three</button>
+    <button onclick="removePlayer('Brandon Graham')">Remove</button>
+</section>
+
+</div>
 
     <script src="big-three.js"></script>
 </body>
