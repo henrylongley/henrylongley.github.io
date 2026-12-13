@@ -1,15 +1,18 @@
+// Track the number of selected players and store their information.
 let playerCount = 0;
 let selectedPlayers = [];
 
+// Add a player while preventing duplicates and limiting selections to three.
 function addPlayer(name, position) {
+    // Create a player object with its name, position and display method.
     const player = {
-    name: name,
-    position: position,
+        name: name,
+        position: position,
 
-    getLabel() {
-        return this.name + " (" + this.position + ")";
-    }
-};
+        getLabel() {
+            return this.name + " (" + this.position + ")";
+        }
+    };
 
     let alreadySelected = false;
 
@@ -50,6 +53,7 @@ function addPlayer(name, position) {
     }
 }
 
+// Clear all selected players and reset the count.
 function resetPlayers() {
     selectedPlayers = [];
     playerCount = 0;
@@ -59,7 +63,7 @@ function resetPlayers() {
     document.getElementById("selected-players").textContent = "";
 }
 
-
+// Filter player profiles by name and offensive or defensive position.
 function searchPlayers() {
     let search = document.getElementById("player-search").value.toLowerCase();
     let filter = document.getElementById("position-filter").value;
@@ -82,9 +86,9 @@ function searchPlayers() {
         matches + " matching players";
 }
 
-
+// Find and remove a specific player from the selected players array.
 function removePlayer(name) {
-    let index = selectedPlayers.findIndex(function(player) {
+    let index = selectedPlayers.findIndex(function (player) {
         return player.name === name;
     });
 
@@ -116,20 +120,29 @@ function removePlayer(name) {
     }
 }
 
+// Save the selected players in browser storage.
 function savePlayers() {
-    localStorage.setItem("eaglesBigThree", JSON.stringify(selectedPlayers));
+    try {
+        localStorage.setItem("eaglesBigThree", JSON.stringify(selectedPlayers));
+    } catch (error) {
+        console.log("Unable to save players.");
+    }
 }
 
-
+// Restore previously selected players when the page loads.
 function loadPlayers() {
-    let saved = localStorage.getItem("eaglesBigThree");
+    try {
+        let saved = localStorage.getItem("eaglesBigThree");
 
-    if (saved !== null) {
-        let savedPlayers = JSON.parse(saved);
+        if (saved !== null) {
+            let savedPlayers = JSON.parse(saved);
 
-        for (let i = 0; i < savedPlayers.length; i++) {
-            addPlayer(savedPlayers[i].name, savedPlayers[i].position);
+            for (let i = 0; i < savedPlayers.length; i++) {
+                addPlayer(savedPlayers[i].name, savedPlayers[i].position);
+            }
         }
+    } catch (error) {
+        console.log("Unable to load saved players.");
     }
 }
 

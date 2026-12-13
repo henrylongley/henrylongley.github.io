@@ -1,9 +1,11 @@
+	/* General website styling */
 body {
     background-color: #004C54;
     color: white;
     font-family: Arial, sans-serif;
 }
 
+	/* Navigation layout and styling */
 nav {
     display: flex;
     justify-content: center;
@@ -17,6 +19,7 @@ nav a {
     color: white;
     text-decoration: none;
 }
+
 nav a:hover {
     text-decoration: underline;
 }
@@ -31,6 +34,7 @@ h1 {
     width: 60%;
 }
 
+	/* Image attribution styling */
 .image-credit {
     font-size: 12px;
     color: #A5ACAF;
@@ -48,6 +52,7 @@ section {
     border-radius: 10px;
 }
 
+	/* Player profile styling */
 .player {
     border: 2px solid #A5ACAF;
 }
@@ -65,6 +70,7 @@ section {
     border-radius: 8px;
 }
 
+/* Flexbox layout for player profiles */
 .player-container {
     display: flex;
     flex-wrap: wrap;
@@ -91,6 +97,7 @@ section {
     border-radius: 8px;
 }
 
+/* Interactive project controls */
 .big-three button {
     background-color: black;
     color: white;
@@ -107,6 +114,7 @@ section {
     border-radius: 5px;
 }
 
+	/* Flexbox layout for season information and photos */
 .season-content {
     display: flex;
     flex-wrap: wrap;
